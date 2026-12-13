@@ -1,0 +1,25 @@
+title: cw
+description: Documentation for cw, the offline cryptocurrency wallet generator.
+url: https://yerofey.github.io
+baseurl: /cryptowallet-cli
+lang: en
+theme: just-the-docs
+color_scheme: cw
+search_enabled: true
+enable_copy_code_button: true
+heading_anchors: true
+
+sass:
+  sourcemap: never
+
+aux_links:
+  npm: https://www.npmjs.com/package/@yerofey/cryptowallet-cli
+  GitHub: https://github.com/yerofey/cryptowallet-cli
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - bun.lock
+  - node_modules
+  - package.json
+  - vendor
