@@ -1,0 +1,29 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`DonateCommand renders the approved legacy donation recipients and payment links 1`] = `
+"
+    ──────────────────────────────────────────────────────
+    Thank you for installing CW!
+
+    If you'd like to support this project, consider making
+    a donation. Your support is greatly appreciated!
+
+    Donate Crypto:
+    - USDT: TCW9eaRWjpivZvnZ5DwgbWxPRpoZNWbuPe
+    - BTC: bc1qcwamquntxshqsjcra6vryftrfd9z57j02g3ywq
+    - ETH: 0xe3e3ed78d9f8A935a9a0fCE2a7305F2f5DBabAD8
+    - SOL: CWsbNQRxNzAasLd2zfwkEkbBZXKxfoxva14pe8wawUju
+    - SUI: 0x1b27883fefacd14a19df37f2fc2e9fa1ccbf03823413f5edc315c164ef90a4f3
+    - TON: UQCWDwqtvC_jml2hSf8laNQu4chYVCbHBpkbKbyDdxzM7Ma0
+    - DOGE: DMAkWQKx1H6ESG3beDBssn5mAAZcwkrYVh
+
+    Donate via Ko-fi:
+    - https://ko-fi.com/yerofey
+
+    Donate via PayPal:
+    - https://paypal.me/Jerofej
+
+    Thank you for your support!
+    ──────────────────────────────────────────────────────
+␠␠␠␠"
+`;

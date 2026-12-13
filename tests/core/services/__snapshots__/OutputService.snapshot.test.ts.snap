@@ -1,0 +1,102 @@
+// Bun Snapshot v1, https://bun.sh/docs/test/snapshots
+
+exports[`Production wallet output snapshots shows thread information and geek account details in legacy order 1`] = `
+"⚡  Using 4/8 threads to generate a wallet... (pass "-t 7" to use all available threads)
+✨  Done! Here is your brand new BTC (bech32) wallet:
+
+🔐  test-account-private-key
+📄  abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about
+
+🆔  0
+👛  bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu
+🔑  test-private-key-0
+
+🆔  1
+👛  bc1qnjg0jd8228aq7egyzacy8cys3knf9xvrerkf9g
+🔑  test-private-key-1
+
+🗂   wallet address path: m/84'/0'/0'/0/ID
+
+*️⃣   You can create different wallet formats: bech32, legacy (use it with -f flag)
+💾  You can import this wallet into Ledger, Trust Wallet and any other wallet app (either using mnemonic or private key)
+
+🙏  Consider supporting this project - check donations options with: cw --donate"
+`;
+
+exports[`Production wallet output snapshots pads the real terminal QR pattern before the wallet details 1`] = `
+"✨  Done! Here is your brand new BTC (bech32) wallet:
+
+📷 QR code for the wallet address:
+    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
+    █ ▄▄▄▄▄ █▀█ █▄▀▄▀█▀▀▄ █ ▄▄▄▄▄ █
+    █ █   █ █▀▀▀█ ▀▄█▀▀▄▀▄█ █   █ █
+    █ █▄▄▄█ █▀ █▀▀█▄▀▄ ▀▄▄█ █▄▄▄█ █
+    █▄▄▄▄▄▄▄█▄▀ ▀▄█▄▀▄█ █ █▄▄▄▄▄▄▄█
+    █   ▄▄▀▄  ▄▀▄▀▄▀█▄▄▀▀ ▄▀▄▀▄█▄▀█
+    ███▀▄██▄▀▀█▄█▀▄▄ ▄█▄█ ▀▀█▀ ████
+    █▀▀▄█▄ ▄██ ▄█▄▄▄█ ▄▄▀ ▄▀ ▀█▄▄▀█
+    █▀▀ █  ▄▄▄▀█ ▄▄▄▄██ ▀  █▄█ ▄▄▀█
+    █▀▀▀▀ ▄▄ █▀█▄▀  █▀ ▀▀ ▄▀▀▀▄▄ ▀█
+    █ ██▀█▄▄▄▀▀ █▀█▀ █▄ █▄▄▄▀ █▄▀▀█
+    █▄█▄███▄█ ▄ █▄▄ ▄▄▄▄█ ▄▄▄ ▄  ▀█
+    █ ▄▄▄▄▄ █▄▄▀ ▄█  ██▀  █▄█ ▀█▀▀█
+    █ █   █ █ ▄▄▄▀▀██▄ █▀ ▄▄ ▄ ▄  █
+    █ █▄▄▄█ █  ██▀ ▄▄▀█ █▀▄▄▀ ▀█ ██
+    █▄▄▄▄▄▄▄█▄▄▄█▄█▄▄▄▄█▄██▄▄▄█▄███
+␠␠␠␠
+📄  abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about
+👛  bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu
+🔑  test-private-key-0
+
+*️⃣   You can create different wallet formats: bech32, legacy (use it with -f flag)
+💾  You can import this wallet into Ledger, Trust Wallet and any other wallet app (either using mnemonic or private key)
+
+🙏  Consider supporting this project - check donations options with: cw --donate"
+`;
+
+exports[`Production wallet output snapshots highlights matches on separate addresses with the legacy magenta color 1`] = `
+"✨  \x1B[32mDone!\x1B[39m \x1B[94mHere is your brand new BTC (bech32) wallet with "cr8" prefix and "f9g" suffix:\x1B[39m
+
+📄  abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about
+
+🆔  0
+👛  bc1q\x1B[35mcr8\x1B[39mte4kr609gcawutmrza0j4xv80jy8z306fyu
+🔑  test-private-key-0
+
+🆔  1
+👛  bc1qnjg0jd8228aq7egyzacy8cys3knf9xvrerk\x1B[35mf9g\x1B[39m
+🔑  test-private-key-1
+
+\x1B[33m*️⃣   You can create different wallet formats: \x1B[34mbech32\x1B[39m\x1B[33m, \x1B[34mlegacy\x1B[39m\x1B[33m (use it with \x1B[37m-f\x1B[39m\x1B[33m flag)\x1B[39m
+\x1B[92m💾  You can import this wallet into Ledger, Trust Wallet and any other wallet app (either using mnemonic or private key)\x1B[39m
+
+\x1B[94m🙏  Consider supporting this project - check donations options with: cw --donate\x1B[39m"
+`;
+
+exports[`Production wallet output snapshots keeps auxiliary addresses visible without an index or an empty key 1`] = `
+"✨  Done! Here is your brand new TON wallet:
+
+📄  abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about
+
+🏷   Non-bounceable
+👛  UQ-fixture-address
+
+🏷   Bounceable
+👛  EQ-fixture-address
+
+💎  The Open Network (TON) requires wallet activation in order to use it (just make a small value transaction to itself)
+*️⃣   You can create different wallet formats: bech32, legacy (use it with -f flag)
+💾  You can import this wallet into Tonhub, Tonkeeper, Trust Wallet and any other wallet app (either using mnemonic or private key)
+
+🙏  Consider supporting this project - check donations options with: cw --donate"
+`;
+
+exports[`Production wallet output snapshots sorts visible ticker labels and preserves the legacy list layout 1`] = `
+"🔠  All supported chains & tickers:
+
+BTC - Bitcoin␠
+ETH - Ethereum
+TRX - TRX␠␠␠␠␠
+
+ℹ️   Use flag "-c TICKER" to select specific chain or ticker"
+`;

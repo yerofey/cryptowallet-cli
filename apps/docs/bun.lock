@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 2,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "cw-docs",
+      "devDependencies": {
+        "@webtui/css": "0.1.10",
+      },
+    },
+  },
+  "packages": {
+    "@webtui/css": ["@webtui/css@0.1.10", "", {}, "sha512-iovJnGDbhi0vaaOjpG+i56HGKx5hHls8JhhQxwPTl5b5ddce7PO+r7F+S4EObYjQlaa1RfClahkmpiNF+R8y8w=="],
+  }
+}

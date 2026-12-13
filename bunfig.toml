@@ -1,0 +1,12 @@
+# Bun install configuration
+# Use the committed bun.lock — do not rely on package-lock.json migration
+# (npm lockfile aliases like strip-ansi-cjs break when migrated as real package names).
+
+[install]
+optional = true
+
+[test]
+preload = ["./tests/setup.ts"]
+root = "."
+timeout = 60000
+coverageSkipTestFiles = true

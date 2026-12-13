@@ -1,0 +1,12 @@
+{
+  "name": "cw-docs",
+  "private": true,
+  "scripts": {
+    "build:ui": "bun _ui/build.ts",
+    "build": "bun run build:ui && bundle exec jekyll build --strict_front_matter",
+    "dev": "bun run build:ui && bundle exec jekyll serve --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@webtui/css": "0.1.10"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "_mnemonics": {
+    "SOL": "path grape section approve craft harbor divide tiny eagle carpet orient merge month cube crazy diamond lady goat idle lift curious shoulder toast spin",
+    "SUI": "barely loyal rookie dice excite diesel evil live daring silk circle faith river choice artist forward scene marine have jeans process junk side dismiss",
+    "TON": "cup baby canoe away blue palace movie kiwi ozone pond explain found sting shallow tiny morning uniform account category diagram fringe apart movie gift"
+  },
+  "_mnemonics12": {
+    "TON": "collect void save electric mesh anxiety render royal stairs tiger demise smart"
+  },
+  "ADA": {
+    "default": "addr1qxr6cy4t2emshseeaj9lsdkn0jdalky5w8le7lfzzxul82cesz3ejys6fykuqtnwh7dp8d8z66fa63nwtg75wx62y4zqm7stn8",
+    "byron": "Ae2tdPwUPEZ8ktvEKADPgEWXScUth5RUZDDPbz8WfnMegTwtm7C6hY91QBT",
+    "stakingKeyHash": "1980a399121a492dc02e6ebf9a13b4e2d693dd466e5a3d471b4a2544"
+  },
+  "BNB": {
+    "BEP2": "bnb1p6l4gq2886cphe3cjy3d9pcm2qcrqgww7f2cw0",
+    "BEP2_1": "bnb1nrsgntt866sq8vrq7e33scftt24k0ds5zyvdgr",
+    "BEP2_2": "bnb1c58rw5ggfz0vjryrev0mycwer9m27880jf0uze",
+    "BEP20": "0xD4566A7CC4476016505b226Fbe3B29ceDed652E1",
+    "ERC20": "0xD4566A7CC4476016505b226Fbe3B29ceDed652E1"
+  },
+  "BTC": {
+    "bech32": "bc1qc07ktfqyexqgknpmd4trq5ksf6p24pc44hdl8f",
+    "legacy": "1G3du7EEjY5EMJtsLtFzUo9thvekhw9sn8",
+    "segwit": "3Gp6XYWHwEFdDrLkDwzhSjFEZ5hXH8t6zK",
+    "taproot": "bc1pv0v7jqmhsjswf5lw9c4x5h0jevrttre86v9n0ex48wnqd9q6erwq77mqg9"
+  },
+  "DOGE": {
+    "bech32": "dc1qqyqaqg2c2wx5df2uqrnyjw38uwme20fdvvaral",
+    "legacy": "DJFs38LvLyDfE2F1JGj9YvFjWHHq5bPFTz",
+    "segwit": "A6yoyFa5ALvHNfTqrJfsEsZsBrHYcfop5w"
+  },
+  "ETC": {
+    "ERC20": "0xD4566A7CC4476016505b226Fbe3B29ceDed652E1"
+  },
+  "ETH": {
+    "default": "0xD4566A7CC4476016505b226Fbe3B29ceDed652E1"
+  },
+  "EVM": {
+    "default": "0xD4566A7CC4476016505b226Fbe3B29ceDed652E1"
+  },
+  "LTC": {
+    "bech32": "ltc1qj3szd898gu3pzpxf8zfuawrmss9mshtudnds82",
+    "legacy": "LSQGPweZweShNXUPy5ZMQNp8eSnaTdXhMj",
+    "segwit": "MHZng3isvHMT9RzbqfZ1wtZeLtjFt3UhQV"
+  },
+  "ONE": {
+    "default": "one1t9mg8j5x9g00gu30fvj7ajfxqvdutfwypzatta"
+  },
+  "PLS": {
+    "default": "0xD4566A7CC4476016505b226Fbe3B29ceDed652E1",
+    "indexed_0": "0x3ab50199628184ce559c135be4da4bebdbfa41d2",
+    "indexed_1": "0xaa06031eb39694e77219d5a1c0362b049ab532a8",
+    "indexed_2": "0xfef66aa6451b432a0fde41de3ee449878fd90381"
+  },
+  "SOL": {
+    "default": "4ZYcxX6cEy5WniHvgs9ja6sJSU9uhm3e1ahfGhn6GDEC"
+  },
+  "SUI": {
+    "default": "0x9a6986fccd6c3807bc21a9f886227a95cce5b5d7cc1eebd48b621191fcadbb8c"
+  },
+  "TON": {
+    "simpleR1": "EQAJs9kVkrE8o8k_8F7GNKPHhRpjzzS04knmZk2yB34vMaDl",
+    "simpleR2": "EQDC28YFxYTlkDFcmhRQqtloNynKT-hOwk6MdjZCdRFw81-G",
+    "simpleR3": "EQA2ZMQO0_iR_gINu1eVPvtu5ogWw2F07zufZm32CMHgaE5X",
+    "V2R1": "EQACeqQMVriUPLFFFcskB39EcU2D3fkZAGyUJnwaNdIKOHDZ",
+    "V2R2": "EQCP8JVB_SYDz9NgfLCQqX62wMWO5fVvT_e3k1oDTX8OdUWC",
+    "V3R1": "EQABzH3ZAJ10B00GTjUryui-0qdZaEA1u6a33Q0VgecpNZxq",
+    "V3R2": "EQAR2nmxrCHEtNJzPolPhRbp9vvmfhRoYTE9IAL9EJDDVU2f",
+    "V4R1": "EQDIXKJ44ARN1u7izJlz2xDsl6XynRz67zdYtaRbSXP89zpD",
+    "V4R2": "UQA1rTnY7APdPi2wwj4UT6O-sjjtx46oftTeLd0yMT-W2nMQ",
+    "V4R2_bounceable": "EQA1rTnY7APdPi2wwj4UT6O-sjjtx46oftTeLd0yMT-W2i7V",
+    "V5R1": "UQAgPOMdFf28BXs3kXDz-S5dFvUsjIKmOjRjAYtwEx6wsw53",
+    "W5": "UQAgPOMdFf28BXs3kXDz-S5dFvUsjIKmOjRjAYtwEx6wsw53",
+    "W5_bounceable": "EQAgPOMdFf28BXs3kXDz-S5dFvUsjIKmOjRjAYtwEx6ws1Oy"
+  },
+  "TON_12": {
+    "W5": "UQAr6ZMU2K3FU33avyusBzMJ0h1pHGaSlli4wtoCul7TgAMP"
+  },
+  "TRON": {
+    "default": "TCGwsyRXy8oj8j7bN6KoGSYLRif8NmobN9"
+  },
+  "TRX": {
+    "default": "TCGwsyRXy8oj8j7bN6KoGSYLRif8NmobN9"
+  },
+  "XLM": {
+    "default": "GB42JYIQ234D4OESMFTATLFWXZBTABHGRYNLOGTEJNRRKYHLFXPNCJXE"
+  },
+  "XRP": {
+    "default": "rstLQ5t9d7w3p8BGEcr4k5ZSQTVZ2CpKUB",
+    "xAddress": "X7cxnAm928fb1NEp9RotKE3imLAiV6Rs5fphWtxs57Wym89"
+  }
+}

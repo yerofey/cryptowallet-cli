@@ -1,0 +1,134 @@
+name: Format PR titles
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Pull request number
+        type: number
+        required: true
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: format-pr-title-${{ github.event.pull_request.number || inputs.pull_request }}
+  cancel-in-progress: true
+
+jobs:
+  format-title:
+    runs-on: avrea-ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # The base-branch workflow only reads and updates PR metadata. Keep it checkout-free.
+      - name: Format the title
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node <<'NODE'
+          const { execFileSync } = require('node:child_process');
+          const { readFileSync } = require('node:fs');
+
+          const types = new Set(['build', 'chore', 'ci', 'docs', 'feat', 'fix', 'perf', 'refactor', 'revert', 'style', 'test']);
+          const aliases = { feature: 'feat', bugfix: 'fix', hotfix: 'fix', documentation: 'docs' };
+          const scopedTitle = /^([a-z]+)\(([^()\r\n]+)\)!?: \S/;
+          const looseTitle = /^([a-z]+)\s*(?:\(([^()\r\n]*)\)\s*)?(!)?\s*:\s*(\S.*)$/i;
+          const subjectTypes = [
+            ['fix', /^(?:fix|repair|correct|resolve)\b/i],
+            ['feat', /^(?:add|introduce|implement|enable)\b/i],
+            ['refactor', /^refactor\b/i],
+            ['perf', /^(?:optimize|speed up)\b/i],
+            ['revert', /^revert\b/i],
+          ];
+
+          const workflowFile = /^\.github\/(?:workflows|actions)\//;
+          const docsFile = /^docs\/|\.mdx?$/i;
+          const testFile = /^tests\//;
+          const buildFile = /^scripts\/|(?:^|\/)(?:package\.json|bun\.lock|bunfig\.toml|tsconfig(?:\.[^/]+)?\.json)$/;
+          const scopeRules = [
+            ['github', workflowFile],
+            ['cli', /^(?:(?:src|packages|tests)\/cli\/|tests\/e2e\/|src\/core\/services\/(?:Output|walletApps|walletDisplay))/],
+            ['wallet', /^(?:src|tests)\/core\/wallet\//],
+            ['chains', /^(?:src\/chains\/|(?:src|tests)\/core\/chain\/|tests\/golden\/)/],
+            ['sdk', /^(?:src|packages|tests)\/sdk\//],
+            ['workers', /^(?:src|tests)\/workers\//],
+            ['build', buildFile],
+          ];
+
+          function gh(...args) {
+            return execFileSync('gh', ['api', ...args], { encoding: 'utf8' });
+          }
+
+          function classifyFiles(files) {
+            const all = (paths, pattern) => paths.length > 0 && paths.every(path => pattern.test(path));
+            if (all(files, docsFile)) {
+              return { type: 'docs', scope: files.every(path => path === 'README.md') ? 'readme' : 'docs' };
+            }
+
+            const primary = files.filter(path => !docsFile.test(path) && !testFile.test(path));
+            const scopes = new Set((primary.length ? primary : files).map(path =>
+              scopeRules.find(([, pattern]) => pattern.test(path))?.[0] ?? 'repo',
+            ));
+            const scope = scopes.size === 1 ? scopes.values().next().value : 'repo';
+            if (all(primary, workflowFile)) return { type: 'ci', scope };
+            if (all(primary, buildFile)) return { type: 'build', scope };
+            if (all(files, testFile)) return { type: 'test', scope: scope === 'repo' ? 'tests' : scope };
+            return { scope };
+          }
+
+          function formatTitle(type, scope, bang, subject) {
+            const limit = 256;
+            let prefix = type + '(' + scope + ')' + bang + ': ';
+            if ([...prefix].length >= limit - 1) prefix = type + '(repo)' + bang + ': ';
+            const available = limit - [...prefix].length;
+            const characters = [...subject];
+            return prefix + (characters.length <= available
+              ? subject
+              : characters.slice(0, available - 1).join('').trimEnd() + '…');
+          }
+
+          function formatPullRequest(event) {
+            const number = Number(event.pull_request?.number ?? event.inputs?.pull_request);
+            if (!Number.isSafeInteger(number) || number < 1) throw new Error('Expected a positive pull request number');
+
+            const path = 'repos/' + process.env.GITHUB_REPOSITORY + '/pulls/' + number;
+            const current = JSON.parse(gh(path));
+            if (current.state !== 'open' || typeof current.title !== 'string') return;
+            if (event.pull_request && event.pull_request.title !== current.title) return;
+
+            const scoped = current.title.match(scopedTitle);
+            if (scoped && types.has(scoped[1]) && scoped[2].trim() === scoped[2]) return;
+
+            const input = current.title.replace(/[\r\n]+/g, ' ').trim();
+            if (!input) return;
+            const header = input.match(looseTitle);
+            const inputType = header?.[1].toLowerCase();
+            const parsedType = aliases[inputType] ?? inputType;
+            const explicitType = types.has(parsedType) ? parsedType : undefined;
+            const explicitScope = explicitType && header[2]?.trim();
+            const subject = explicitType ? header[4] : input;
+            const bang = explicitType ? header[3] ?? '' : '';
+            let metadata = {};
+
+            if (!explicitScope) {
+              const files = gh(path + '/files?per_page=100', '--paginate', '--jq', '.[] | .filename | @json')
+                .split('\n').filter(Boolean).map(line => JSON.parse(line));
+              metadata = classifyFiles(files.length === current.changed_files ? files : []);
+            }
+            const inferredType = subjectTypes.find(([, pattern]) => pattern.test(subject))?.[0];
+            const title = formatTitle(explicitType ?? metadata.type ?? inferredType ?? 'chore',
+              explicitScope || metadata.scope || 'repo', bang, subject);
+
+            const latest = JSON.parse(gh(path));
+            if (latest.state !== 'open' || latest.title !== current.title ||
+              latest.head?.sha !== current.head?.sha || latest.base?.sha !== current.base?.sha ||
+              latest.base?.ref !== current.base?.ref) return;
+
+            gh(path, '--method', 'PATCH', '--raw-field', 'title=' + title, '--silent');
+            console.log('Formatted title for PR #' + number);
+          }
+
+          formatPullRequest(JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, 'utf8')));
+          NODE

@@ -34,6 +34,10 @@ Prefer to use cryptocurrency? I accept donations in several cryptocurrencies. Be
 
 - **Wallet Address**: `CWsbNQRxNzAasLd2zfwkEkbBZXKxfoxva14pe8wawUju`
 
+### Sui (SUI)
+
+- **Wallet Address**: `0x1b27883fefacd14a19df37f2fc2e9fa1ccbf03823413f5edc315c164ef90a4f3`
+
 ### Toncoin (TON)
 
 - **Wallet Address**: `UQCWDwqtvC_jml2hSf8laNQu4chYVCbHBpkbKbyDdxzM7Ma0`

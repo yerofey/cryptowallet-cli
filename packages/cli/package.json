@@ -1,0 +1,38 @@
+{
+  "name": "@yerofey/cryptowallet-cli",
+  "private": true,
+  "version": "2.0.0-alpha.1",
+  "description": "Command-line interface for cryptowallet generator",
+  "type": "module",
+  "bin": {
+    "cw": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc && bun run set-permissions",
+    "build:watch": "tsc --watch",
+    "set-permissions": "chmod +x dist/index.js 2>/dev/null || true",
+    "clean": "rm -rf dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "files": [
+    "dist/"
+  ],
+  "dependencies": {
+    "@yerofey/cryptowallet-core": "workspace:*",
+    "chalk": "5.6.2",
+    "clipboardy": "^5.0.1",
+    "columnify": "1.6.0",
+    "commander": "^14.0.2",
+    "csv-writer": "^1.6.0",
+    "dotenv": "^17.2.3",
+    "qrcode-terminal": "^0.12.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "@typescript/native": "npm:typescript@^7.0.2"
+  }
+}

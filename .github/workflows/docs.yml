@@ -1,0 +1,78 @@
+name: Documentation
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/docs.yml'
+      - 'scripts/generate-website-chains.ts'
+      - 'scripts/verify-website.ts'
+      - 'src/chains/**'
+      - 'src/cli/parseCliOptions.ts'
+      - 'src/core/chain/**'
+      - 'src/types/**'
+      - 'apps/docs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and verify documentation
+    runs-on: avrea-ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: '1.4.5'
+
+      - name: Check the generated chain catalog
+        run: bun run scripts/generate-website-chains.ts --check
+
+      - name: Install documentation UI dependencies
+        working-directory: apps/docs
+        run: bun install --frozen-lockfile
+
+      - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: '4.0'
+          working-directory: apps/docs
+          bundler-cache: true
+
+      - name: Build the documentation site
+        working-directory: apps/docs
+        env:
+          JEKYLL_ENV: production
+        run: bun run build --destination "$RUNNER_TEMP/cw-site"
+
+      - name: Verify the static site
+        run: bun run scripts/verify-website.ts "$RUNNER_TEMP/cw-site"
+
+      - name: Upload the GitHub Pages artifact
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ runner.temp }}/cw-site
+
+  deploy:
+    name: Publish to GitHub Pages
+    if: github.event_name == 'workflow_dispatch'
+    needs: build
+    runs-on: avrea-ubuntu-latest
+    timeout-minutes: 15
+    concurrency: github-pages
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy the verified site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
