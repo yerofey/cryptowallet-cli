@@ -24,7 +24,7 @@
   "dependencies": {
     "@yerofey/cryptowallet-core": "workspace:*",
     "chalk": "5.6.2",
-    "clipboardy": "^5.0.1",
+    "clipboardy": "^5.3.2",
     "columnify": "1.6.0",
     "commander": "^14.0.2",
     "csv-writer": "^1.6.0",
