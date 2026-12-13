@@ -3,6 +3,7 @@
  * Tests the complete CLI output flow with various scenarios
  */
 
+import os from 'node:os';
 import { GenerateWalletCommand } from '../../../src/cli/commands/GenerateWalletCommand.js';
 import type { ParsedCliOptions } from '../../../src/types/cli.js';
 import type { WalletResult } from '../../../src/types/wallet.js';
@@ -185,21 +186,27 @@ describe('GenerateWalletCommand Output Display Tests', () => {
       );
     });
 
-    it('should display thread information for vanity generation', async () => {
-      const options = createTestOptions({ prefix: 'test', threads: 4 });
-      const mockResult = createMockWalletResult('BTC');
-      const mockConfig = createMockChainConfig('BTC');
+    it.each([[2, 2], [8, 4]] as const)(
+      'displays the vanity thread count with %i CPUs and %i active threads',
+      async (cpuCount, usedThreads) => {
+        const options = createTestOptions({ prefix: 'test', threads: 4 });
+        const cpu = { model: 'test', speed: 0, times: { user: 0, nice: 0, sys: 0, idle: 0, irq: 0 } };
+        const mockCpus = jest.spyOn(os, 'cpus').mockReturnValue(Array.from({ length: cpuCount }, () => cpu));
 
-      mockOutputService.shouldUseMultiThreading.mockReturnValue(true);
-      mockOutputService.calculateOptimalThreadCount.mockReturnValue(4);
-      mockChainService.loadChainConfig.mockResolvedValue(mockConfig);
-      mockWalletService.generateWallet.mockResolvedValue(mockResult);
+        mockOutputService.shouldUseMultiThreading.mockReturnValue(true);
+        mockChainService.loadChainConfig.mockResolvedValue(createMockChainConfig('BTC'));
+        mockWalletService.generateWallet.mockResolvedValue(createMockWalletResult('BTC'));
 
-      const result = await command.execute(options);
+        try {
+          const result = await command.execute(options);
 
-      expect(result.success).toBe(true);
-      expect(mockOutputService.displayThreadInfo).toHaveBeenCalledWith(4, expect.any(Number));
-    });
+          expect(result.success).toBe(true);
+          expect(mockOutputService.displayThreadInfo).toHaveBeenCalledWith(usedThreads, cpuCount);
+        } finally {
+          mockCpus.mockRestore();
+        }
+      }
+    );
 
     it('should handle multiple addresses display', async () => {
       const options = createTestOptions({ number: 3 });
