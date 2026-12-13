@@ -19,36 +19,15 @@ cw --version
 
 ## Try the TypeScript v2 preview
 
-The v2 preview requires Bun to build and Node.js 22.12.0 or later to run. From the v2 checkout, install the packed CLI in a temporary directory and use its `cw` in the current shell.
-
-### macOS and Linux
+The v2 alpha requires Node.js 22.12.0 or later. Install it from npm’s `next` tag.
 
 ```sh
-bun install --frozen-lockfile
-bun run build
-preview="$(mktemp -d)"
-tarball="$(npm pack --ignore-scripts --silent --pack-destination "$preview")"
-npm install --prefix "$preview" "$preview/$tarball"
-export PATH="$preview/node_modules/.bin:$PATH"
+npm install -g @yerofey/cryptowallet-cli@next
 cw --version
 cw --list
 ```
 
-### Windows PowerShell
-
-```powershell
-bun install --frozen-lockfile
-bun run build
-$preview = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-New-Item -ItemType Directory -Path $preview | Out-Null
-$tarball = npm.cmd pack --ignore-scripts --silent --pack-destination $preview
-npm.cmd install --prefix $preview (Join-Path $preview $tarball)
-Set-Alias cw (Join-Path $preview 'node_modules\.bin\cw.cmd')
-cw --version
-cw --list
-```
-
-Run the v2 examples in the same shell after confirming that `cw --version` reports a `2.0.0` preview version. Use the [Node SDK guide]({{ '/sdk/' | relative_url }}) to pack and install v2 in a separate project.
+Confirm that `cw --version` reports a `2.0.0` preview version before running the v2 examples. To switch back to the stable CLI, reinstall `1.44.0` using the command above. For a project install, see the [Node SDK guide]({{ '/sdk/' | relative_url }}).
 
 ## Check wallet recovery and scripts
 

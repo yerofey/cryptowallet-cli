@@ -33,7 +33,7 @@ cw --version
 cw --list
 ```
 
-To try the TypeScript preview, [set up the v2 `cw` command from this checkout](./apps/docs/migration.md#try-the-typescript-v2-preview).
+To try the TypeScript alpha, [install the v2 `cw` command from npm’s `next` tag](./apps/docs/migration.md#try-the-typescript-v2-preview).
 
 ## Upgrading from v1
 
