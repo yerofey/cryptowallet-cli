@@ -8,27 +8,19 @@ permalink: /sdk/
 
 # Node SDK
 
-The v2 package exports `CryptoWalletSDK` as a Node.js ES module and includes TypeScript declarations. It requires Node.js 22.12.0 or later. Build the preview package from a v2 checkout. See [Releases and migration]({{ '/migration/' | relative_url }}) for the current release status.
+The v2 package exports `CryptoWalletSDK` as a Node.js ES module and includes TypeScript declarations. It requires Node.js 22.12.0 or later. See [Releases and migration]({{ '/migration/' | relative_url }}) for the current release status.
 
 ## Install the preview package
 
-From the v2 checkout, use Bun to install dependencies and build, then have npm pack the compiled files.
+In your Node.js project, install the alpha from npm’s `next` tag.
 
 ```sh
-bun install --frozen-lockfile
-bun run build
-npm pack --ignore-scripts
-```
-
-In your Node project, install the tarball using the path and filename printed by `npm pack`.
-
-```sh
-npm install /path/to/yerofey-cryptowallet-cli-2.0.0-alpha.1.tgz
+npm install @yerofey/cryptowallet-cli@next
 ```
 
 ## Derive two Bitcoin addresses
 
-Save this as `derive.mjs` in the project where you installed the tarball, then run `node derive.mjs`. The example uses a public BIP39 test mnemonic and prints only its public addresses.
+Save this as `derive.mjs` in the project where you installed the package, then run `node derive.mjs`. The example uses a public BIP39 test mnemonic and prints only its public addresses.
 
 ```js
 import { CryptoWalletSDK } from '@yerofey/cryptowallet-cli';

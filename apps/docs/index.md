@@ -57,9 +57,10 @@ cw --list
 ### v2 Preview
 {: #v2-preview }
 
-[Set up the v2 `cw` command]({{ '/migration/' | relative_url }}#try-the-typescript-v2-preview) from a v2 checkout. You’ll need Bun to build it and Node.js 22.12 or newer to run it.
+Install the TypeScript alpha from npm’s `next` tag. It requires Node.js 22.12.0 or newer.
 
 ```sh
+npm install -g @yerofey/cryptowallet-cli@next
 cw --version
 cw --list
 ```
