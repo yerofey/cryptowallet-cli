@@ -81,7 +81,7 @@ describe('Bitcoin exported key recovery', () => {
         const child = receive.derive(index);
         const accountDerivedKey = child.privateKey;
         if (!accountDerivedKey) throw new Error(`Missing derived Bitcoin private key at index ${index}`);
-        expect(privateKey).toEqual(accountDerivedKey);
+        expect(privateKey).toEqual(Uint8Array.from(accountDerivedKey));
         expect(recoverAddress(format, child.publicKey)).toBe(expectedAddress);
 
         const importedPublicKey = secp256k1.pointFromScalar(privateKey, true);
