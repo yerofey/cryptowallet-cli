@@ -2,65 +2,54 @@
 
 ## Chain discovery
 
-Chains are defined as JSON files in `src/chains/{TICKER}.json`. At runtime, `ChainConfigService` loads all `*.json` files; tickers are the filename without extension.
+Each `src/chains/{TICKER}.json` filename defines a ticker. `ChainConfigService` discovers those filenames and loads and validates each config on demand. The CLI accepts tickers and aliases case-insensitively, such as `bitcoin` for `BTC` and `bsc` for `BNB`.
 
-`EVM.json` exists for the default EVM ticker but is **hidden from** `-l` list (same as master skipping empty-title / EVM-only row).
+`EVM` is the default ticker, and `cw -l` omits it. See the [generated catalog](../apps/docs/chains.md) for the current tickers, formats, aliases, and capabilities. `TRON` and `TRX` select the same network.
 
-## JSON schema
+## Chain configuration
+
+This abbreviated [Bitcoin config](../src/chains/BTC.json) shows the default Bech32 format.
 
 ```json
 {
-  "title": "Human-readable name",
-  "network": "EVM | Bitcoin-like | TRON | …",
-  "startsWith": "0x",
-  "prefixTest": "[0-9a-fA-F]",
-  "apps": ["metamask", "trustwallet"],
-  "flags": ["m", "n", "p", "s"],
+  "title": "Bitcoin",
+  "defaultFormat": "bech32",
   "formats": {
     "bech32": {
       "format": "bech32",
-      "startsWith": "bc1",
-      "prefixTest": "[a-z0-9]",
-      "path": "m/84'/0'/0'/0",
-      "flags": ["m", "n", "p", "s"]
+      "startsWith": "bc1q",
+      "prefixTest": "[0-9a-z]",
+      "path": "m/84'/0",
+      "purpose": 84,
+      "flags": ["f", "g", "m", "n", "p", "s"]
     }
-  },
-  "beta": false,
-  "tested": true,
-  "requiresActivation": false
+  }
 }
 ```
 
-### Common flags
+Every config requires `title`. A config with no named formats also requires `startsWith`, `prefixTest`, and `flags` at the top level. Each named format requires `format` and `startsWith`. If specified, `defaultFormat` must match a key in `formats`. Otherwise the first format is the default. Format-specific settings override the base config, and a format's `flags` replaces the base list.
+
+### Common capability flags
 
 | Flag | Meaning |
 |------|---------|
-| `m` | Mnemonic supported |
+| `m` | Wallet generation and recovery from a mnemonic |
 | `n` | Multiple addresses (`-n`) |
 | `p` | Prefix vanity |
 | `s` | Suffix vanity |
 
-## Supported tickers
-
-ADA, BCH, BLK, BNB, BTC, BTG, DASH, DCR, DGB, DOGE, ETC, ETH, EVM, LTC, MONA, NBT, NMC, ONE, PLS, PPC, QTUM, RDD, SOL, SUI, TON, TRON, TRX, VIA, VTC, XLM, XRP, XTZ, ZEC.
-
-`TRON` and `TRX` select the same network. Some legacy generators accept random generation only, including XTZ. Format-level flags can override a ticker's default capabilities.
-
-## Generator mapping
-
-See [Architecture](./ARCHITECTURE.md#wallet-generators). The factory registers more tickers than currently have JSON files; **only chains with JSON are user-selectable**.
+Some legacy chains, including `XTZ`, generate keys from random entropy. Their configs omit `m`.
 
 ## Adding a chain
 
-1. Add `src/chains/NEWTICKER.json` following the schema.
-2. Implement or reuse a generator in `src/core/wallet/generators/`.
-3. Register in `createDefaultWalletGeneratorFactory()` in `WalletGeneratorFactory.ts`.
-4. Add tests under `tests/core/wallet/generators/`.
-5. Update the supported ticker list and include a fixture or random-generation smoke test.
+1. Add a config in `src/chains/` and update `SUPPORTED_CHAINS` in [`src/types/chain.ts`](../src/types/chain.ts).
+2. Reuse or implement a generator in `src/core/wallet/generators/` and register it in `createDefaultWalletGeneratorFactory()`. See [Architecture](./ARCHITECTURE.md#wallet-generators).
+3. Cover the generator with tests and add a deterministic fixture or a random-generation check under [`tests/golden/`](../tests/golden/).
+4. Regenerate the public catalog with `bun run scripts/generate-website-chains.ts`.
 
 ## TON formats
 
-TON supports multiple contract versions (`w5`, `v2r1`, …) in `TON.json` `formats` — mirror master `Wallet.js` branches in `TONWalletGenerator.ts`.
+TON uses native TON mnemonics and supports several wallet contract versions. `W5` is the default and selects the same contract as `V5R1`. See the [TON config](../src/chains/TON.json).
 
 ## BNB formats
 

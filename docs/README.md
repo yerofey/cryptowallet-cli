@@ -1,6 +1,6 @@
 # cw documentation
 
-The TypeScript v2 implementation lives in root `src/`. The published JavaScript v1 series is maintained on `master` until the v2 release.
+This directory covers the TypeScript v2 CLI and SDK on `master`. Use the [root README](../README.md#install) for installation and examples, or browse the [public user guides](../apps/docs/). The `v1.44.0` tag is the JavaScript compatibility baseline.
 
 | Document | What it covers |
 | --- | --- |
@@ -9,8 +9,8 @@ The TypeScript v2 implementation lives in root `src/`. The published JavaScript 
 | [Chains](./CHAINS.md) | Tickers, formats, and adding a generator |
 | [Output styling](./OUTPUT-STYLING.md) | Terminal, QR, and CSV behavior |
 | [TypeScript setup](./typescript-setup.md) | Build and development workflow |
-| [Upgrading from v1](../README.md#upgrading-from-v1) | Installation and compatibility |
+| [Upgrading from v1](../README.md#upgrading-from-v1) | User-facing compatibility changes |
 | [Test guide](../tests/README.md) | Fixtures, test commands, and distribution checks |
 | [Public website](./WEBSITE.md) | Local preview, catalog updates, and GitHub Pages publishing |
 
-See the [README](../README.md) for user examples and [AGENTS.md](../AGENTS.md) for contributor guidance.
+See [AGENTS.md](../AGENTS.md) for contributor guidance.

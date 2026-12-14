@@ -2,16 +2,9 @@
 
 ## Overview
 
-cw generates cryptocurrency wallet addresses offline from BIP39 mnemonics (or random entropy), with optional vanity prefix/suffix search, multi-address HD derivation, CSV export, QR codes, and clipboard copy.
+cw generates wallet addresses offline from mnemonics or random entropy. The CLI and SDK share the generation services. The CLI handles terminal output, CSV export, QR codes, and clipboard copy.
 
-The v2 codebase splits concerns that lived in four large JavaScript files on `master`:
-
-| master (`src/`) | v2 (`src/`) |
-|-----------------|-------------|
-| `cli.js` | `src/cli/index.ts`, `src/cli/options.ts` |
-| `Method.js` | `src/cli/commands/*.ts`, `src/core/services/OutputService.ts` |
-| `CW.js` + `Chain.js` | `src/core/chain/ChainConfigService.ts` |
-| `Wallet.js` | `src/core/wallet/*`, `src/core/wallet/generators/*` |
+The JavaScript compatibility baseline is `v1.44.0`. Inspect `cli.js` at the repository root or `src/Method.js` and `src/Wallet.js` at that tag when checking legacy behavior.
 
 ## Directory layout
 
@@ -25,100 +18,57 @@ cw/
 │   │   └── wallet/          # Generation orchestration + per-chain generators
 │   ├── chains/              # *.json chain definitions (copied to dist/)
 │   ├── sdk/                 # Programmatic API surface
-│   ├── workers/             # worker_threads vanity search
+│   ├── workers/             # SDK worker pool and worker entry
 │   └── types/               # Shared TypeScript types
-├── packages/
-│   ├── core/                # Future extracted core (stubs re-export)
-│   ├── cli/                 # Future extracted CLI package
-│   └── sdk/                 # Future extracted SDK package
+├── packages/                # Private workspace scaffolds
 ├── tests/                   # bun:test: unit, e2e, compatibility, snapshots
 ├── examples/                # TypeScript usage samples
 └── dist/                    # Build output (bin: dist/cli/index.js)
 ```
 
-## Runtime data flow
+## CLI runtime
+
+The CLI entry handles version output directly and dispatches list, donation, and mnemonic-only requests to their command classes. For wallet generation and recovery, `runWallet` resolves the format, reads standard input for `--recover`, and invokes the shared generation service either in the parent or in CLI workers.
 
 ```mermaid
 flowchart TD
-  A[cli/index.ts] --> B[parseCliOptions]
-  B --> C{Command}
-  C -->|default| D[GenerateWalletCommand]
-  C -->|"-l"| E[ListChainsCommand]
-  C -->|"-m"| F[MnemonicCommand]
-  C -->|"--donate"| G[DonateCommand]
-  C -->|"-v"| H[VersionCommand]
-  D --> I[WalletGenerationService]
-  I --> J[WalletGeneratorFactory]
-  J --> K[BaseWalletGenerator subclasses]
-  I --> L[ChainConfigService]
-  D --> M[Parent output service]
-  M --> N[stdout / CSV / clipboard]
-  A --> O{CLI workers requested?}
-  O -->|yes| Q[Worker runs CLI generation]
-  Q --> D
-  S[SDK] --> P[WalletWorkerManager]
-  P --> I
+  cli[CLI entry] --> run[runWallet]
+  run -->|one thread| service[WalletGenerationService]
+  run -->|multiple threads| workers[CLI entry in worker threads]
+  workers --> service
+  service --> generator[Chain-specific generator]
+  generator --> result[WalletResult]
+  result --> output[Parent CLI renders or exports the result]
 ```
+
+The parent takes the first successful worker result and terminates the workers before output. `displayGeneratedWallet` passes the result to `OutputServiceImpl` for rendering or export. See [thread count rules](./CLI.md#threading) and the [terminal output contract](./OUTPUT-STYLING.md).
 
 ## Core services
 
 ### ChainConfigService
 
-- Discovers chains from `src/chains/*.json` (or `dist/chains` after build).
-- Resolves tickers case-insensitively (`btc` → `BTC`).
-- Exposes format lists, flags (`m`, `n`, `p`, `s`), and validation regex from JSON.
+- Discovers tickers in `src/chains/` or `dist/chains/` after a build, and loads and validates JSON on demand.
+- Resolves ticker names and aliases, then applies format-specific overrides. See [chain configuration](./CHAINS.md).
 
 ### WalletGenerationService
 
-- Validates options against chain capabilities.
-- Delegates crypto to a chain-specific generator from the factory.
-- Handles vanity loops (single-threaded path); workers handle parallel vanity on CLI.
+- Validates generation options against chain and generator capabilities.
+- Selects a generator from `WalletGeneratorFactory` and runs wallet derivation or a bounded vanity search.
 
 ### OutputServiceImpl
 
-- Single place for **terminal styling** (chalk, emojis, QR, footers).
-- `displayCompleteWalletInfo()` is the main wallet print path used by `GenerateWalletCommand`.
-- See [Output styling](./OUTPUT-STYLING.md) for the contract aligned with `master`.
+- `displayCompleteWalletInfo()` renders wallet fields, vanity highlights, QR codes, and chain footers. The output service also handles clipboard copy and CSV export.
 
 ### MnemonicService
 
-- BIP39 generation (12/15/18/21/24) and TON-specific rules (12/24 via `@ton/crypto`).
+- Handles BIP39 and native TON mnemonic generation.
 
 ## Wallet generators
 
-`createDefaultWalletGeneratorFactory()` registers generators dynamically:
-
-| Generator | Chains (examples) |
-|-----------|-------------------|
-| `BitcoinWalletGenerator` | BTC |
-| `CoinkeyWalletGenerator` | Legacy Bitcoin-family tickers, including BCH, BTG, DASH, ZEC |
-| `HarmonyWalletGenerator` | ONE |
-| `EVMWalletGenerator` | EVM, ETH, ETC, BNB, PLS |
-| `LitecoinWalletGenerator` | LTC |
-| `DogecoinWalletGenerator` | DOGE |
-| `SolanaWalletGenerator` | SOL |
-| `TONWalletGenerator` | TON |
-| `CardanoWalletGenerator` | ADA |
-| `XRPWalletGenerator` | XRP |
-| `StellarWalletGenerator` | XLM |
-| `TronWalletGenerator` | TRON, TRX |
-| `SuiWalletGenerator` | SUI |
-| `TezosWalletGenerator` | XTZ |
-
-On `master`, most logic lived in one `Wallet.js` `switch`/network branch. v2 maps **one class per family**, with chain JSON driving paths and formats.
-
-## Worker threads
-
-Mirrors `master` `cli.js`:
-
-- Vanity generation (`-p`, `-s`, `-P`, `-S`) or explicit `-t` spawns workers.
-- The parent chooses the result, stops sibling workers, and handles terminal output, CSV, and clipboard.
-- Thread count: default half of CPUs; `-t 0` uses all minus one; cap logic matches original intent.
+`createDefaultWalletGeneratorFactory()` maps tickers to generators. Related chains can share an implementation. For example, the EVM generator handles `EVM`, `ETH`, `ETC`, `BNB`, and `PLS`. Chain configuration and the generator together determine the derivation path and address format. See the [factory registrations](../src/core/wallet/WalletGeneratorFactory.ts) for the full mapping.
 
 ## SDK
 
-`src/sdk/CryptoWalletSDK.ts` and `ChainConfigSDK.ts` expose generation and chain metadata for programmatic use without going through Commander.
+`CryptoWalletSDK` exposes wallet generation and `ChainConfigSDK` exposes chain metadata. The SDK calls `WalletGenerationService` directly and returns structured data.
 
-## Monorepo status
-
-`packages/core`, `packages/cli`, and `packages/sdk` are scaffolded; the **active implementation** still lives under root `src/` and builds to `dist/`. The workspace scaffolds are private.
+With `defaultThreads > 1`, the SDK configures its own `WalletWorkerManager` for vanity search and multi-address requests. Pool workers run the shared generation service through `src/workers/wallet-worker.ts`. Ordinary single-address generation runs in the calling process. See the [SDK guide](../apps/docs/sdk.md) for initialization and cleanup examples.

@@ -33,7 +33,23 @@ cw --version
 cw --list
 ```
 
-To try the TypeScript alpha, [install the v2 `cw` command from npm’s `next` tag](./apps/docs/migration.md#try-the-typescript-v2-preview).
+### v2 preview
+
+Install the TypeScript v2 alpha globally from npm’s `next` tag using either npm or Bun.
+
+With npm
+
+```bash
+npm install -g @yerofey/cryptowallet-cli@next
+```
+
+With Bun
+
+```bash
+bun add -g @yerofey/cryptowallet-cli@next
+```
+
+Run `cw --version` to confirm that a `2.0.0` preview is installed. See the [v2 migration guide](./apps/docs/migration.md#try-the-typescript-v2-preview) for requirements and compatibility notes.
 
 ## Upgrading from v1
 
