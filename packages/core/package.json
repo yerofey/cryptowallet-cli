@@ -65,7 +65,7 @@
     "ethereum-cryptography": "^3.2.0",
     "ripple-address-codec": "^5.0.1",
     "ripple-keypairs": "^3.1.0",
-    "stellar-hd-wallet": "^1.0.2",
+    "stellar-hd-wallet": "^2.0.2",
     "tezos-sign": "1.4.1",
     "tronweb": "5.3.4",
     "unorm": "1.6.0",
