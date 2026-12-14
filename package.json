@@ -133,7 +133,7 @@
   "dependencies": {
     "@emurgo/cardano-serialization-lib-nodejs": "^15.0.3",
     "@mysten/sui": "^1.45.2",
-    "@scure/base": "^1.2.6",
+    "@scure/base": "^2.4.0",
     "@solana/web3.js": "^1.98.4",
     "@ton/core": "^0.63.1",
     "@ton/crypto": "^3.3.0",
