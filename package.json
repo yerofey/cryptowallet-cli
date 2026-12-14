@@ -158,7 +158,7 @@
     "ethereum-cryptography": "^3.2.0",
     "qrcode-terminal": "^0.12.0",
     "ripple-address-codec": "^5.0.1",
-    "ripple-keypairs": "^2.0.0",
+    "ripple-keypairs": "^3.1.0",
     "stellar-hd-wallet": "^1.0.2",
     "tezos-sign": "1.4.1",
     "tronweb": "5.3.4",
