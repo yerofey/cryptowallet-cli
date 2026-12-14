@@ -69,7 +69,7 @@
     "tezos-sign": "1.4.1",
     "tronweb": "5.3.4",
     "unorm": "1.6.0",
-    "xrpl": "^4.4.3"
+    "xrpl": "^5.4.0"
   },
   "devDependencies": {
     "@types/node": "^25.0.0",
