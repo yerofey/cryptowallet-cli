@@ -12,8 +12,8 @@
         "@ton/core": "^0.63.1",
         "@ton/crypto": "^3.3.0",
         "@ton/ton": "^16.3.0",
-        "@yerofey/dogecoin-bip84": "^0.0.6",
-        "@yerofey/litecoin-bip84": "^0.0.6",
+        "@yerofey/dogecoin-bip84": "^0.0.5",
+        "@yerofey/litecoin-bip84": "^0.0.5",
         "bip32": "^5.0.0",
         "bip39": "^3.1.2",
         "bip84": "^0.2.9",
@@ -83,8 +83,8 @@
         "@ton/core": "^0.63.1",
         "@ton/crypto": "^3.3.0",
         "@ton/ton": "^16.3.0",
-        "@yerofey/dogecoin-bip84": "^0.0.6",
-        "@yerofey/litecoin-bip84": "^0.0.6",
+        "@yerofey/dogecoin-bip84": "^0.0.5",
+        "@yerofey/litecoin-bip84": "^0.0.5",
         "bip39": "^3.1.2",
         "bip84": "^0.2.9",
         "bip86": "^0.0.4",
@@ -395,9 +395,9 @@
 
     "@yerofey/cryptowallet-sdk": ["@yerofey/cryptowallet-sdk@workspace:packages/sdk"],
 
-    "@yerofey/dogecoin-bip84": ["@yerofey/dogecoin-bip84@0.0.6", "", { "dependencies": { "bip84": "^0.2.5" } }, "sha512-aTNYJ/79Q5ZzoYMN4+zuEwcUnTep6j/ZUEr+OVl6ceAtZYq01oOJ4UoClOgbHLy1DSBom2zZmbUf9mXfaN45NA=="],
+    "@yerofey/dogecoin-bip84": ["@yerofey/dogecoin-bip84@0.0.5", "", { "dependencies": { "bip84": "^0.2.5" } }, "sha512-31pOi6veF/CnJPfshN/0YmurVzBpn3lEWgvdTUGEHi914NA0JU9VDZQXFhtUuL23UwXJfEbE1VEQtXzABU2z2w=="],
 
-    "@yerofey/litecoin-bip84": ["@yerofey/litecoin-bip84@0.0.6", "", { "dependencies": { "bip84": "^0.2.5" } }, "sha512-5uvQMBITNEA29dnoVEZCzBGiVg0Lo5VNzROAkOw/fENlcBErSZuS2rIoa3yfaPi8qOHteMueNT2HsTCjQSi/Vw=="],
+    "@yerofey/litecoin-bip84": ["@yerofey/litecoin-bip84@0.0.5", "", { "dependencies": { "bip84": "^0.2.5" } }, "sha512-tNTh/OpZl+nLFv4zfQndZYAJnf96UGLTMbrC6HOoN6BaHJ6rzAsVkT3Y8HfnpWa8NMv9eDaK/7ObPZd9+USqJQ=="],
 
     "acorn": ["acorn@8.16.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw=="],
 
