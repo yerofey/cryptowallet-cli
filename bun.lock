@@ -12,8 +12,8 @@
         "@ton/core": "^0.63.1",
         "@ton/crypto": "^3.3.0",
         "@ton/ton": "^16.3.0",
-        "@yerofey/dogecoin-bip84": "^0.0.5",
-        "@yerofey/litecoin-bip84": "^0.0.5",
+        "@yerofey/dogecoin-bip84": "^0.0.6",
+        "@yerofey/litecoin-bip84": "^0.0.6",
         "bip32": "^5.0.0",
         "bip39": "^3.1.2",
         "bip84": "^0.2.9",
@@ -83,8 +83,8 @@
         "@ton/core": "^0.63.1",
         "@ton/crypto": "^3.3.0",
         "@ton/ton": "^16.3.0",
-        "@yerofey/dogecoin-bip84": "^0.0.5",
-        "@yerofey/litecoin-bip84": "^0.0.5",
+        "@yerofey/dogecoin-bip84": "^0.0.6",
+        "@yerofey/litecoin-bip84": "^0.0.6",
         "bip39": "^3.1.2",
         "bip84": "^0.2.9",
         "bip86": "^0.0.4",
@@ -397,9 +397,9 @@
 
     "@yerofey/cryptowallet-sdk": ["@yerofey/cryptowallet-sdk@workspace:packages/sdk"],
 
-    "@yerofey/dogecoin-bip84": ["@yerofey/dogecoin-bip84@0.0.5", "", { "dependencies": { "bip84": "^0.2.5" } }, "sha512-31pOi6veF/CnJPfshN/0YmurVzBpn3lEWgvdTUGEHi914NA0JU9VDZQXFhtUuL23UwXJfEbE1VEQtXzABU2z2w=="],
+    "@yerofey/dogecoin-bip84": ["@yerofey/dogecoin-bip84@0.0.6", "", { "dependencies": { "bip84": "^0.2.5" } }, "sha512-aTNYJ/79Q5ZzoYMN4+zuEwcUnTep6j/ZUEr+OVl6ceAtZYq01oOJ4UoClOgbHLy1DSBom2zZmbUf9mXfaN45NA=="],
 
-    "@yerofey/litecoin-bip84": ["@yerofey/litecoin-bip84@0.0.5", "", { "dependencies": { "bip84": "^0.2.5" } }, "sha512-tNTh/OpZl+nLFv4zfQndZYAJnf96UGLTMbrC6HOoN6BaHJ6rzAsVkT3Y8HfnpWa8NMv9eDaK/7ObPZd9+USqJQ=="],
+    "@yerofey/litecoin-bip84": ["@yerofey/litecoin-bip84@0.0.6", "", { "dependencies": { "bip84": "^0.2.5" } }, "sha512-5uvQMBITNEA29dnoVEZCzBGiVg0Lo5VNzROAkOw/fENlcBErSZuS2rIoa3yfaPi8qOHteMueNT2HsTCjQSi/Vw=="],
 
     "acorn": ["acorn@8.16.0", "", { "bin": { "acorn": "bin/acorn" } }, "sha512-UVJyE9MttOsBQIDKw1skb9nAwQuR5wuGD3+82K6JgJlm/Y+KI92oNsMNGZCYdDsVtRHSak0pcV5Dno5+4jh9sw=="],
 
@@ -901,7 +901,7 @@
 
     "tslib": ["tslib@2.7.0", "", {}, "sha512-gLXCKdN1/j47AiHiOkJN69hJmcbGTHI0ImLmbYLHykhgeN0jVGola9yVjFgzCUklsZQMW55o+dW7IXv3RCXDzA=="],
 
-    "tsx": ["tsx@4.23.15", "", { "dependencies": { "esbuild": "~0.28.0" }, "optionalDependencies": { "fsevents": "~2.3.3" }, "bin": { "tsx": "dist/cli.mjs" } }, "sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw=="],
+    "tsx": ["tsx@4.23.16", "", { "dependencies": { "esbuild": "~0.28.0" }, "optionalDependencies": { "fsevents": "~2.3.3" }, "bin": { "tsx": "dist/cli.mjs" } }, "sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA=="],
 
     "tweetnacl": ["tweetnacl@1.0.3", "", {}, "sha512-6rt+RN7aOi1nGMyC4Xa5DdYiukl2UWCbcJft7YhxReBGQD7OAM8Pbxw6YMo4r2diNEA8FEmu32YOn9rhaiE5yw=="],
 
